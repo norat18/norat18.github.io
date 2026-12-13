@@ -75,7 +75,6 @@
   .arrow { color: var(--muted); transition: color .15s, transform .15s; }
   .card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
   .card p { color: var(--muted); margin-top: 8px; font-size: 15px; }
-  .wip { display: inline-block; margin-top: 14px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
 
   footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
@@ -151,8 +150,7 @@
         <h3>${esc(p.name)}</h3>
         ${p.url ? `<span class="arrow">↗</span>` : ""}
       </div>
-      <p>${esc(p.description)}</p>
-      <span class="wip">Work in progress</span>`;
+      <p>${esc(p.description)}</p>`;
     return p.url
       ? `<a class="card" href="${esc(p.url)}" data-track="${esc(p.name)}" target="_blank" rel="noopener">${body}</a>`
       : `<div class="card static">${body}</div>`;

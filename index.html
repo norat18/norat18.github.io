@@ -75,6 +75,15 @@
   .card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
   .card p { color: var(--muted); margin-top: 8px; font-size: 15px; }
 
+  .jobs { list-style: none; border-top: 1px solid var(--border); }
+  .jobs li { display: grid; grid-template-columns: 140px 1fr; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .jobs .years { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .jobs h3 { font-size: 17px; font-weight: 600; }
+  .jobs .org { color: var(--accent); }
+  .jobs p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  @media (max-width: 520px) { .jobs li { grid-template-columns: 1fr; } }
+  section + section { padding-top: 0; }
+
   footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
@@ -84,7 +93,14 @@
   const SITE = {
     name: "Nora Tan",
     role: "Product & Operations Leader · Seattle",
-    bio: "I turn ideas into products people rely on. For over 5 years I've built and launched them in public safety, healthcare and industry: live video and maps that help police and fire departments respond to emergencies at Axon, online doctor visits and COVID-19 testing and treatment at Color, and software that flies drones on its own at Skycatch. Today I'm focused on climate and energy, and I design and build my own apps from start to finish with help from AI tools like Claude Code.",
+    bio: "I turn ideas into products people rely on. For over 5 years I've built and launched software for police and fire departments, healthcare and drones. Now I'm focused on climate and energy, and I design and build my own apps from start to finish with help from AI tools like Claude Code.",
+    // Newest first. Keep each "what" to one plain sentence.
+    jobs: [
+      { title: "Climatebase Fellow", org: "Climatebase", years: "2025 – now", what: "Chosen for a climate accelerator, where I helped two startups that turn captured carbon dioxide into useful products plan how to bring them to market." },
+      { title: "Product Manager II", org: "Color", years: "2021 – 2023", what: "Built and grew Color's online doctor visits, including COVID-19 testing and treatment, where the typical wait to see a clinician was 2 minutes." },
+      { title: "Product Manager II", org: "Axon", years: "2019 – 2021", what: "Built live video and maps that help police and fire departments see what's happening during an emergency, and grew livestream use by 1,100%." },
+      { title: "Product Manager, Strategic Initiatives", org: "Skycatch", years: "2017 – 2018", what: "Led a $300K project to automate drone surveys, cutting the time mining sites spent on that work in half." },
+    ],
     linkedin: "https://www.linkedin.com/in/nora-tan",
     resume: "resume.pdf",            // put resume.pdf next to this file, or paste a link
     email: "ntan.nora@gmail.com",
@@ -121,6 +137,11 @@
   </header>
 
   <section>
+    <h2>Where I've worked</h2>
+    <ol class="jobs" id="jobs"></ol>
+  </section>
+
+  <section>
     <h2>Things I've built</h2>
     <p class="intro">Apps I designed and built myself. Click any card to try it.</p>
     <div class="grid" id="products"></div>
@@ -144,6 +165,15 @@
   $("linkedin").href = SITE.linkedin;
   $("email").href = "mailto:" + SITE.email;
   $("copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+
+  $("jobs").innerHTML = SITE.jobs.map(j => `
+    <li>
+      <div class="years">${esc(j.years)}</div>
+      <div>
+        <h3>${esc(j.title)} <span class="org">· ${esc(j.org)}</span></h3>
+        <p>${esc(j.what)}</p>
+      </div>
+    </li>`).join("");
 
   $("products").innerHTML = SITE.products.map(p => {
     const body = `

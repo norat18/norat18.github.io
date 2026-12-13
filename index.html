@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nora Tan</title>
-<meta name="description" content="Nora Tan, a product and operations leader in Seattle: apps she has built, her resume and how to get in touch.">
+<meta name="description" content="Nora Tan, a product and operations leader in Seattle: where she has worked, apps she has built and how to get in touch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -102,7 +102,6 @@
       { title: "Product Manager, Strategic Initiatives", org: "Skycatch", years: "2017 – 2018", what: "Led a $300K project to automate drone surveys, cutting the time mining sites spent on that work in half." },
     ],
     linkedin: "https://www.linkedin.com/in/nora-tan",
-    resume: "resume.pdf",            // put resume.pdf next to this file, or paste a link
     email: "ntan.nora@gmail.com",
     // Leave url as "" to show a card without a link.
     products: [
@@ -121,11 +120,7 @@
     <h1 id="name"></h1>
     <p class="bio" id="bio"></p>
     <div class="links">
-      <a class="btn primary" id="resume" data-track="Resume" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-        Resume
-      </a>
-      <a class="btn" id="linkedin" data-track="LinkedIn" target="_blank" rel="noopener">
+      <a class="btn primary" id="linkedin" data-track="LinkedIn" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn
       </a>
@@ -161,7 +156,6 @@
   $("name").textContent = SITE.name;
   $("role").textContent = SITE.role;
   $("bio").textContent = SITE.bio;
-  $("resume").href = SITE.resume;
   $("linkedin").href = SITE.linkedin;
   $("email").href = "mailto:" + SITE.email;
   $("copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;

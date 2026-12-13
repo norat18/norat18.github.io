@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nora Tan</title>
-<meta name="description" content="Portfolio of Nora Tan — products, resume and LinkedIn.">
+<meta name="description" content="Nora Tan, a product and operations leader in Seattle: apps she has built, her resume and how to get in touch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,7 +57,8 @@
   .btn svg { width: 18px; height: 18px; }
 
   section { padding: 40px 0 80px; }
-  h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 28px; margin-bottom: 24px; }
+  h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 28px; margin-bottom: 8px; }
+  .intro { color: var(--muted); margin-bottom: 24px; }
   .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } header { padding-top: 64px; } }
 
@@ -83,17 +84,17 @@
   const SITE = {
     name: "Nora Tan",
     role: "Product & Operations Leader · Seattle",
-    bio: "I'm a product and operations leader with 5+ years building and launching products across public safety, healthcare and industrial automation: real-time livestreaming and mapping for public safety agencies at Axon, telehealth and COVID-19 testing and treatment programs at Color, and drone automation at Skycatch. Now I'm focused on climate and energy, and I design and ship my own products end to end with Claude Code and other AI tools.",
+    bio: "I turn ideas into products people rely on. For over 5 years I've built and launched them in public safety, healthcare and industry: live video and maps that help police and fire departments respond to emergencies at Axon, online doctor visits and COVID-19 testing and treatment at Color, and software that flies drones on its own at Skycatch. Today I'm focused on climate and energy, and I design and build my own apps from start to finish with help from AI tools like Claude Code.",
     linkedin: "https://www.linkedin.com/in/nora-tan",
     resume: "resume.pdf",            // put resume.pdf next to this file, or paste a link
     email: "ntan.nora@gmail.com",
     // Leave url as "" to show a card without a link.
     products: [
-      { name: "Energy Shift Simulator", url: "https://norat18.github.io/energy-shift-simulator/", description: "Models commercial & industrial demand response: how shifting load changes energy costs and grid impact." },
-      { name: "PNW Ski Tours", url: "https://pnwskitours.com", description: "A backcountry ski tour planner for the Pacific Northwest, owned end to end from spec to domain and hosting." },
-      { name: "Short List", url: "https://short-list-meals.web.app", description: "A meal planner built around nutrition goals, with private per-user recipe libraries on Firebase." },
-      { name: "Setwise", url: "https://setwiseapp.web.app", description: "A simple workout tracker for building programs, logging sets and watching progress. It installs on your phone, needs no account and keeps data on your device." },
-      { name: "Healthspan Tracker", url: "https://healthspantracker.web.app/", description: "Tracks blood tests, body and fitness results, scans, screenings and vaccines in one place, with reminders when each is due and lab report import." },
+      { name: "Energy Shift Simulator", url: "https://norat18.github.io/energy-shift-simulator/", description: "Shows how much a business could save on electricity by running equipment at different times of day, and how that eases the strain on the power grid." },
+      { name: "PNW Ski Tours", url: "https://pnwskitours.com", description: "Helps skiers find and plan backcountry ski trips in the Pacific Northwest. I built all of it, from the first idea to the live website." },
+      { name: "Short List", url: "https://short-list-meals.web.app", description: "Plans a week of meals around your nutrition goals and writes the shopping list for you. Each person's recipes stay private to their own account." },
+      { name: "Setwise", url: "https://setwiseapp.web.app", description: "A simple workout log: plan your routines, record each exercise and watch your progress. It works on your phone with no sign-up, and your data stays on your device." },
+      { name: "Healthspan Tracker", url: "https://healthspantracker.web.app/", description: "Keeps your health records in one place, from blood tests and fitness results to scans, screenings and vaccines, and reminds you when each is due. Upload a lab report instead of typing in the results." },
     ],
   };
 </script>
@@ -114,13 +115,14 @@
       </a>
       <a class="btn" id="email" data-track="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
-        Email
+        Email me
       </a>
     </div>
   </header>
 
   <section>
-    <h2>Products</h2>
+    <h2>Things I've built</h2>
+    <p class="intro">Apps I designed and built myself. Click any card to try it.</p>
     <div class="grid" id="products"></div>
   </section>
 

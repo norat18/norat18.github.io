@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nora Tan</title>
-<meta name="description" content="Nora Tan, a product and operations leader in Seattle: where she has worked, apps she has built and how to get in touch.">
+<meta name="description" content="Nora Tan, a product and operations leader in Seattle: apps she has built and how to get in touch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -74,15 +74,7 @@
   .arrow { color: var(--muted); transition: color .15s, transform .15s; }
   .card:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
   .card p { color: var(--muted); margin-top: 8px; font-size: 15px; }
-
-  .jobs { list-style: none; border-top: 1px solid var(--border); }
-  .jobs li { display: grid; grid-template-columns: 140px 1fr; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
-  .jobs .years { color: var(--muted); font-size: 14px; padding-top: 2px; }
-  .jobs h3 { font-size: 17px; font-weight: 600; }
-  .jobs .org { color: var(--accent); }
-  .jobs p { color: var(--muted); font-size: 15px; margin-top: 4px; }
-  @media (max-width: 520px) { .jobs li { grid-template-columns: 1fr; } }
-  section + section { padding-top: 0; }
+  .wip { display: inline-block; margin-top: 14px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
 
   footer { border-top: 1px solid var(--border); padding: 28px 0 48px; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
@@ -94,19 +86,12 @@
     name: "Nora Tan",
     role: "Product & Operations Leader · Seattle",
     bio: "I turn ideas into products people rely on. For over 5 years I've built and launched software for police and fire departments, healthcare and drones. Now I'm focused on climate and energy, and I design and build my own apps from start to finish with help from AI tools like Claude Code.",
-    // Newest first. Keep each "what" to one plain sentence.
-    jobs: [
-      { title: "Climatebase Fellow", org: "Climatebase", years: "2025 – now", what: "Chosen for a climate accelerator, where I helped two startups that turn captured carbon dioxide into useful products plan how to bring them to market." },
-      { title: "Product Manager II", org: "Color", years: "2021 – 2023", what: "Built and grew Color's online doctor visits, including COVID-19 testing and treatment, where the typical wait to see a clinician was 2 minutes." },
-      { title: "Product Manager II", org: "Axon", years: "2019 – 2021", what: "Built live video and maps that help police and fire departments see what's happening during an emergency, and grew livestream use by 1,100%." },
-      { title: "Product Manager, Strategic Initiatives", org: "Skycatch", years: "2017 – 2018", what: "Led a $300K project to automate drone surveys, cutting the time mining sites spent on that work in half." },
-    ],
     linkedin: "https://www.linkedin.com/in/nora-tan",
     email: "ntan.nora@gmail.com",
     // Leave url as "" to show a card without a link.
     products: [
       { name: "Energy Shift Simulator", url: "https://norat18.github.io/energy-shift-simulator/", description: "Shows how much a business could save on electricity by running equipment at different times of day, and how that eases the strain on the power grid." },
-      { name: "PNW Ski Tours", url: "https://pnwskitours.com", description: "Helps skiers find and plan backcountry ski trips in the Pacific Northwest. I built all of it, from the first idea to the live website." },
+      { name: "PNW Ski Tours", url: "https://pnwskitours.com", description: "Helps skiers find and plan backcountry ski trips in the Pacific Northwest." },
       { name: "Short List", url: "https://short-list-meals.web.app", description: "Plans a week of meals around your nutrition goals and writes the shopping list for you. Each person's recipes stay private to their own account." },
       { name: "Setwise", url: "https://setwiseapp.web.app", description: "A simple workout log: plan your routines, record each exercise and watch your progress. It works on your phone with no sign-up, and your data stays on your device." },
       { name: "Healthspan Tracker", url: "https://healthspantracker.web.app/", description: "Keeps your health records in one place, from blood tests and fitness results to scans, screenings and vaccines, and reminds you when each is due. Upload a lab report instead of typing in the results." },
@@ -132,13 +117,8 @@
   </header>
 
   <section>
-    <h2>Where I've worked</h2>
-    <ol class="jobs" id="jobs"></ol>
-  </section>
-
-  <section>
     <h2>Things I've built</h2>
-    <p class="intro">Apps I designed and built myself. Click any card to try it.</p>
+    <p class="intro">Apps I designed and built myself. They're all works in progress, so expect rough edges and frequent changes. Click any card to try it.</p>
     <div class="grid" id="products"></div>
   </section>
 
@@ -160,22 +140,14 @@
   $("email").href = "mailto:" + SITE.email;
   $("copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
 
-  $("jobs").innerHTML = SITE.jobs.map(j => `
-    <li>
-      <div class="years">${esc(j.years)}</div>
-      <div>
-        <h3>${esc(j.title)} <span class="org">· ${esc(j.org)}</span></h3>
-        <p>${esc(j.what)}</p>
-      </div>
-    </li>`).join("");
-
   $("products").innerHTML = SITE.products.map(p => {
     const body = `
       <div class="card-top">
         <h3>${esc(p.name)}</h3>
         ${p.url ? `<span class="arrow">↗</span>` : ""}
       </div>
-      <p>${esc(p.description)}</p>`;
+      <p>${esc(p.description)}</p>
+      <span class="wip">Work in progress</span>`;
     return p.url
       ? `<a class="card" href="${esc(p.url)}" data-track="${esc(p.name)}" target="_blank" rel="noopener">${body}</a>`
       : `<div class="card static">${body}</div>`;
